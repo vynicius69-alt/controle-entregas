@@ -3,117 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controle de Entregas - Santo Dog</title>
+    <title>Sistema de Entregas - Santo Dog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    
     <style>
-        :root { --primary: #ff4757; --secondary: #2f3542; --bg: #f1f2f6; }
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 20px; color: var(--secondary); }
-        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h1, h2 { text-align: center; }
-        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-        button { padding: 12px; border: none; border-radius: 5px; background-color: var(--primary); color: white; font-size: 16px; cursor: pointer; transition: 0.3s; }
-        button:hover { opacity: 0.9; }
-        .btn-secondary { background-color: #747d8c; }
-        .screen { display: none; }
+        :root {
+            --primary: #E63946; /* Vermelho vibrante Santo Dog */
+            --primary-hover: #d62828;
+            --secondary: #F4A261; /* Laranja/Amarelo quente */
+            --dark: #1d3557;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --border: #e0e0e0;
+            --success: #2a9d8f;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 80px; /* Espaço para a barra inferior */
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            margin-bottom: 20px;
+        }
+        header h1 { font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        /* Container Principal */
+        .container { max-width: 600px; margin: 0 auto; padding: 0 15px; }
+
+        /* Cartões (Cards) */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        .screen { display: none; animation: fadeIn 0.3s ease; }
         .active { display: block; }
-        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
-        label { margin-bottom: 5px; font-weight: bold; }
-        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
-        th, td { padding: 8px; border: 1px solid #ddd; text-align: left; }
-        th { background-color: var(--primary); color: white; }
-        .settings-list { list-style: none; padding: 0; }
-        .settings-list li { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #ddd; align-items: center; }
-        .delete-btn { background-color: #ff4757; padding: 4px 8px; font-size: 12px; border-radius: 3px; }
-        .total-box { background: #eccc68; padding: 15px; border-radius: 5px; text-align: center; font-size: 20px; font-weight: bold; margin-top: 15px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Formulários */
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: var(--dark); }
+        input, select {
+            width: 100%; padding: 12px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 15px; transition: border 0.3s;
+            background-color: #fafafa;
+        }
+        input:focus, select:focus { border-color: var(--primary); outline: none; background-color: #fff; }
+
+        /* Botões */
+        .btn {
+            width: 100%; padding: 14px; border: none; border-radius: 8px;
+            background-color: var(--primary); color: white; font-size: 16px; font-weight: 600;
+            cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn:hover { background-color: var(--primary-hover); transform: translateY(-2px); }
+        .btn-outline { background-color: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background-color: var(--primary); color: white; }
+        .btn-small { padding: 8px 12px; font-size: 14px; width: auto; }
+
+        /* Tabelas */
+        .table-container { overflow-x: auto; margin-top: 15px; border-radius: 8px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background-color: var(--dark); color: white; font-weight: 600; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* Listas de Configuração */
+        .settings-list { list-style: none; margin-top: 15px; }
+        .settings-list li {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px; background: #f8f9fa; border: 1px solid var(--border);
+            border-radius: 8px; margin-bottom: 8px; font-weight: 600;
+        }
+        .delete-btn { background-color: #e63946; color: white; border: none; border-radius: 6px; padding: 6px; cursor: pointer; display: flex; }
+
+        /* Total Box */
+        .total-box {
+            background: linear-gradient(135deg, var(--secondary), #f48c06); color: white;
+            padding: 20px; border-radius: 12px; text-align: center; font-size: 22px; font-weight: 700;
+            margin-top: 20px; box-shadow: 0 4px 10px rgba(244, 162, 97, 0.3);
+        }
+
+        /* Navegação Inferior (App-like) */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: white; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            display: flex; justify-content: space-around; padding: 10px 0; z-index: 1000;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            color: #a0a0a0; background: none; border: none; cursor: pointer; font-size: 12px; font-weight: 600;
+        }
+        .nav-item.active-nav { color: var(--primary); }
+        .nav-item i { font-size: 26px; margin-bottom: 4px; }
+
+        /* Toast Notifications */
+        #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; }
+        .toast {
+            background-color: var(--success); color: white; padding: 15px 25px;
+            border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+            animation: slideIn 0.3s ease forwards;
+        }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
     </style>
 </head>
 <body>
 
+<header>
+    <h1><span class="material-icons-round">moped</span> Santo Dog</h1>
+    <p style="font-size: 13px; opacity: 0.9;">Gestão de Entregadores</p>
+</header>
+
+<div id="toast-container"></div>
+
 <div class="container">
-    <h1>🛵 Controle de Entregas</h1>
-
-    <div id="screen-home" class="screen active">
-        <div class="btn-group">
-            <button onclick="nav('screen-novo')">➕ Novo Lançamento</button>
-            <button onclick="nav('screen-saldo')">💰 Consultar Saldo</button>
-            <button onclick="nav('screen-config')" class="btn-secondary">⚙️ Configurações</button>
-        </div>
-    </div>
-
-    <div id="screen-novo" class="screen">
-        <h2>Novo Lançamento</h2>
-        <div class="form-group">
-            <label>Entregador</label>
-            <select id="novo-entregador"></select>
-        </div>
-        <div class="form-group">
-            <label>Nº do Pedido</label>
-            <input type="text" id="novo-pedido">
-        </div>
-        <div class="form-group">
-            <label>Plataforma</label>
-            <select id="novo-plataforma"></select>
-        </div>
-        <div class="form-group">
-            <label>Valor da Entrega (R$)</label>
-            <input type="number" step="0.01" id="novo-valor">
-        </div>
-        <div class="form-group">
-            <label>Bairro</label>
-            <input type="text" id="novo-bairro">
-        </div>
-        <div class="form-group">
-            <label>Situação</label>
-            <select id="novo-situacao">
-                <option value="Finalizado">Finalizado</option>
-                <option value="Cancelado">Cancelado</option>
-            </select>
-        </div>
-        <div class="btn-group">
-            <button onclick="salvarLancamento()">Salvar no Firebase</button>
-            <button onclick="nav('screen-home')" class="btn-secondary">Voltar</button>
+    <div id="screen-novo" class="screen active">
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: var(--dark); font-size: 20px;">Lançar Corrida</h2>
+            <div class="form-group">
+                <label>Entregador</label>
+                <select id="novo-entregador"></select>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Nº do Pedido</label>
+                    <input type="text" id="novo-pedido" placeholder="Ex: 1045">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Valor (R$)</label>
+                    <input type="number" step="0.01" id="novo-valor" placeholder="0.00">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Plataforma</label>
+                <select id="novo-plataforma"></select>
+            </div>
+            <div class="form-group">
+                <label>Bairro</label>
+                <input type="text" id="novo-bairro" placeholder="Destino da entrega">
+            </div>
+            <div class="form-group">
+                <label>Situação</label>
+                <select id="novo-situacao">
+                    <option value="Finalizado">✅ Finalizado</option>
+                    <option value="Cancelado">❌ Cancelado</option>
+                </select>
+            </div>
+            <button class="btn" onclick="salvarLancamento()" id="btn-salvar">
+                <span class="material-icons-round">check_circle</span> Salvar Lançamento
+            </button>
         </div>
     </div>
 
     <div id="screen-saldo" class="screen">
-        <h2>Consultar Saldo</h2>
-        <div class="form-group">
-            <label>Entregador</label>
-            <select id="filtro-entregador"></select>
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: var(--dark); font-size: 20px;">Acerto de Contas</h2>
+            <div class="form-group">
+                <label>Entregador</label>
+                <select id="filtro-entregador"></select>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Data Inicial</label>
+                    <input type="date" id="filtro-data-inicio">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Data Final</label>
+                    <input type="date" id="filtro-data-fim">
+                </div>
+            </div>
+            <button class="btn btn-outline" onclick="filtrarSaldo()" id="btn-buscar">
+                <span class="material-icons-round">search</span> Buscar Histórico
+            </button>
+            
+            <div id="resultado-saldo" class="table-container" style="display: none;"></div>
+            <div id="total-saldo" class="total-box" style="display: none;"></div>
         </div>
-        <div class="form-group">
-            <label>De:</label>
-            <input type="date" id="filtro-data-inicio">
-        </div>
-        <div class="form-group">
-            <label>Até:</label>
-            <input type="date" id="filtro-data-fim">
-        </div>
-        <button onclick="filtrarSaldo()" style="width: 100%;">Buscar Histórico</button>
-        <div id="resultado-saldo"></div>
-        <div id="total-saldo" class="total-box" style="display: none;"></div>
-        <div class="btn-group"><button onclick="nav('screen-home')" class="btn-secondary">Voltar</button></div>
     </div>
 
     <div id="screen-config" class="screen">
-        <h2>Configurações</h2>
-        <h3>Entregadores</h3>
-        <div style="display: flex; gap: 5px;">
-            <input type="text" id="add-entregador-nome" style="flex: 1;">
-            <button onclick="adicionarConfig('entregadores', 'add-entregador-nome')">Add</button>
-        </div>
-        <ul id="lista-entregadores" class="settings-list"></ul>
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: var(--dark); font-size: 20px;">Cadastros Base</h2>
+            
+            <h3 style="font-size: 16px; color: var(--primary); margin-bottom: 10px;">🛵 Entregadores</h3>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <input type="text" id="add-entregador-nome" placeholder="Nome do motoqueiro">
+                <button class="btn btn-small" onclick="adicionarConfig('entregadores', 'add-entregador-nome')">Add</button>
+            </div>
+            <ul id="lista-entregadores" class="settings-list" style="margin-bottom: 25px;"></ul>
 
-        <h3>Plataformas</h3>
-        <div style="display: flex; gap: 5px;">
-            <input type="text" id="add-plataforma-nome" style="flex: 1;">
-            <button onclick="adicionarConfig('plataformas', 'add-plataforma-nome')">Add</button>
+            <h3 style="font-size: 16px; color: var(--primary); margin-bottom: 10px;">📱 Plataformas</h3>
+            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                <input type="text" id="add-plataforma-nome" placeholder="Ex: iFood, WhatsApp...">
+                <button class="btn btn-small" onclick="adicionarConfig('plataformas', 'add-plataforma-nome')">Add</button>
+            </div>
+            <ul id="lista-plataformas" class="settings-list"></ul>
         </div>
-        <ul id="lista-plataformas" class="settings-list"></ul>
-
-        <div class="btn-group"><button onclick="nav('screen-home')" class="btn-secondary">Voltar</button></div>
     </div>
 </div>
+
+<nav class="bottom-nav">
+    <button class="nav-item active-nav" onclick="nav('screen-novo', this)">
+        <span class="material-icons-round">add_circle</span> Lançar
+    </button>
+    <button class="nav-item" onclick="nav('screen-saldo', this)">
+        <span class="material-icons-round">payments</span> Saldo
+    </button>
+    <button class="nav-item" onclick="nav('screen-config', this)">
+        <span class="material-icons-round">settings</span> Config
+    </button>
+</nav>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -131,16 +250,37 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    // Navegação
-    window.nav = (screenId) => {
+    // Sistema de Notificações Bonitas (Toasts)
+    function showToast(message, isError = false) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.style.backgroundColor = isError ? '#e63946' : '#2a9d8f';
+        toast.innerHTML = `<span class="material-icons-round">${isError ? 'error' : 'check_circle'}</span> ${message}`;
+        container.appendChild(toast);
+        setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+    }
+
+    // Navegação Inteligente
+    window.nav = (screenId, btnElement = null) => {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(screenId).classList.add('active');
+        
+        if(btnElement) {
+            document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active-nav'));
+            btnElement.classList.add('active-nav');
+        }
+
         if (screenId === 'screen-novo' || screenId === 'screen-saldo') carregarSelects();
         if (screenId === 'screen-config') carregarListasConfig();
     };
 
     // Salvar Entrega
     window.salvarLancamento = async () => {
+        const btn = document.getElementById('btn-salvar');
+        btn.innerHTML = `<span class="material-icons-round">hourglass_empty</span> Salvando...`;
+        btn.disabled = true;
+
         const entrega = {
             entregador: document.getElementById('novo-entregador').value,
             pedido: document.getElementById('novo-pedido').value,
@@ -152,55 +292,96 @@
             timestamp: new Date()
         };
 
-        if(!entrega.pedido || isNaN(entrega.valor)) return alert("Preencha os campos!");
+        if(!entrega.pedido || isNaN(entrega.valor) || !entrega.bairro) {
+            showToast("Preencha todos os campos corretamente!", true);
+            btn.innerHTML = `<span class="material-icons-round">check_circle</span> Salvar Lançamento`;
+            btn.disabled = false;
+            return;
+        }
 
-        await addDoc(collection(db, "entregas"), entrega);
-        alert("Salvo com sucesso!");
-        window.nav('screen-home');
+        try {
+            await addDoc(collection(db, "entregas"), entrega);
+            showToast("Corrida lançada com sucesso!");
+            document.getElementById('novo-pedido').value = '';
+            document.getElementById('novo-valor').value = '';
+            document.getElementById('novo-bairro').value = '';
+        } catch (error) {
+            showToast("Erro ao salvar no banco de dados.", true);
+        }
+
+        btn.innerHTML = `<span class="material-icons-round">check_circle</span> Salvar Lançamento`;
+        btn.disabled = false;
     };
 
     // Filtrar Saldo
     window.filtrarSaldo = async () => {
+        const btn = document.getElementById('btn-buscar');
+        btn.innerHTML = `<span class="material-icons-round">hourglass_empty</span> Buscando...`;
+        btn.disabled = true;
+
         const ent = document.getElementById('filtro-entregador').value;
         const inicio = document.getElementById('filtro-data-inicio').value;
         const fim = document.getElementById('filtro-data-fim').value;
 
-        const q = query(collection(db, "entregas"), 
-                  where("entregador", "==", ent),
-                  where("data", ">=", inicio),
-                  where("data", "<=", fim),
-                  orderBy("data", "desc"));
+        try {
+            const q = query(collection(db, "entregas"), 
+                      where("entregador", "==", ent),
+                      where("data", ">=", inicio),
+                      where("data", "<=", fim),
+                      orderBy("data", "desc"));
 
-        const snap = await getDocs(q);
-        let html = `<table><tr><th>Data</th><th>Pedido</th><th>Valor</th><th>Status</th></tr>`;
-        let total = 0;
+            const snap = await getDocs(q);
+            let html = `<table><tr><th>Data</th><th>Pedido</th><th>Bairro</th><th>Valor</th></tr>`;
+            let total = 0;
 
-        snap.forEach(doc => {
-            const e = doc.data();
-            html += `<tr><td>${e.data}</td><td>${e.pedido}</td><td>R$ ${e.valor.toFixed(2)}</td><td>${e.situacao}</td></tr>`;
-            if(e.situacao === 'Finalizado') total += e.valor;
-        });
+            if(snap.empty) {
+                html = `<p style="padding:15px; text-align:center; color:#666;">Nenhuma corrida encontrada no período.</p>`;
+            } else {
+                snap.forEach(doc => {
+                    const e = doc.data();
+                    const dataFormatada = e.data.split('-').reverse().join('/');
+                    const iconeStatus = e.situacao === 'Finalizado' ? '✅' : '❌';
+                    html += `<tr>
+                        <td>${dataFormatada}</td>
+                        <td>${e.pedido} ${iconeStatus}</td>
+                        <td>${e.bairro}</td>
+                        <td style="font-weight:bold;">R$ ${e.valor.toFixed(2)}</td>
+                    </tr>`;
+                    if(e.situacao === 'Finalizado') total += e.valor;
+                });
+                html += `</table>`;
+            }
 
-        document.getElementById('resultado-saldo').innerHTML = html + `</table>`;
-        const box = document.getElementById('total-saldo');
-        box.style.display = 'block';
-        box.innerText = `Total Finalizado: R$ ${total.toFixed(2)}`;
+            const resDiv = document.getElementById('resultado-saldo');
+            resDiv.style.display = 'block';
+            resDiv.innerHTML = html;
+            
+            const box = document.getElementById('total-saldo');
+            box.style.display = 'block';
+            box.innerText = `Total a Pagar: R$ ${total.toFixed(2)}`;
+        } catch(e) {
+            showToast("Aviso: Pode ser necessário criar o Índice no Firebase. Verifique o Console.", true);
+        }
+
+        btn.innerHTML = `<span class="material-icons-round">search</span> Buscar Histórico`;
+        btn.disabled = false;
     };
 
     // Configurações
     window.adicionarConfig = async (colecao, inputId) => {
-        const nome = document.getElementById(inputId).value;
+        const input = document.getElementById(inputId);
+        const nome = input.value.trim();
         if(nome) {
             await addDoc(collection(db, colecao), { nome });
-            document.getElementById(inputId).value = '';
+            input.value = '';
             carregarListasConfig();
+            showToast(`Adicionado com sucesso!`);
         }
     };
 
     async function carregarListasConfig() {
         const ents = await getDocs(collection(db, "entregadores"));
         const plats = await getDocs(collection(db, "plataformas"));
-        
         renderLista(ents, 'lista-entregadores', 'entregadores');
         renderLista(plats, 'lista-plataformas', 'plataformas');
     }
@@ -210,14 +391,15 @@
         el.innerHTML = '';
         snap.forEach(d => {
             const item = d.data();
-            el.innerHTML += `<li>${item.nome} <button class="delete-btn" onclick="removerConfig('${col}', '${d.id}')">X</button></li>`;
+            el.innerHTML += `<li>${item.nome} <button class="delete-btn" onclick="removerConfig('${col}', '${d.id}')"><span class="material-icons-round" style="font-size:18px">delete</span></button></li>`;
         });
     }
 
     window.removerConfig = async (col, id) => {
-        if(confirm("Excluir?")) {
+        if(confirm("Deseja realmente excluir este item?")) {
             await deleteDoc(doc(db, col, id));
             carregarListasConfig();
+            showToast("Item removido.");
         }
     };
 
@@ -227,7 +409,6 @@
         
         const htmlEnt = [];
         ents.forEach(d => htmlEnt.push(`<option value="${d.data().nome}">${d.data().nome}</option>`));
-        
         document.getElementById('novo-entregador').innerHTML = document.getElementById('filtro-entregador').innerHTML = htmlEnt.join('');
         
         const htmlPlat = [];
@@ -235,10 +416,13 @@
         document.getElementById('novo-plataforma').innerHTML = htmlPlat.join('');
     }
 
-    // Inicialização
-    const hoje = new Date().toISOString().split('T')[0];
-    document.getElementById('filtro-data-inicio').value = hoje;
-    document.getElementById('filtro-data-fim').value = hoje;
+    // Inicialização ao carregar a página
+    window.onload = () => {
+        const hoje = new Date().toISOString().split('T')[0];
+        document.getElementById('filtro-data-inicio').value = hoje;
+        document.getElementById('filtro-data-fim').value = hoje;
+        carregarSelects();
+    };
 </script>
 </body>
 </html>
