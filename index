@@ -3,87 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controle de Entregas</title>
+    <title>Controle de Entregas - Santo Dog</title>
     <style>
-        :root {
-            --primary: #ff4757; /* Cor quente, boa para o ramo alimentício */
-            --secondary: #2f3542;
-            --bg: #f1f2f6;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            padding: 20px;
-            color: var(--secondary);
-        }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+        :root { --primary: #ff4757; --secondary: #2f3542; --bg: #f1f2f6; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 20px; color: var(--secondary); }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
         h1, h2 { text-align: center; }
-        .btn-group {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        button {
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            background-color: var(--primary);
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        button:hover { background-color: #ff6b81; }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        button { padding: 12px; border: none; border-radius: 5px; background-color: var(--primary); color: white; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        button:hover { opacity: 0.9; }
         .btn-secondary { background-color: #747d8c; }
-        .btn-secondary:hover { background-color: #a4b0be; }
         .screen { display: none; }
         .active { display: block; }
-        .form-group {
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-        }
-        .form-group label { margin-bottom: 5px; font-weight: bold; }
-        input, select {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 16px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-        th, td {
-            padding: 10px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
+        .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        label { margin-bottom: 5px; font-weight: bold; }
+        input, select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+        th, td { padding: 8px; border: 1px solid #ddd; text-align: left; }
         th { background-color: var(--primary); color: white; }
-        .settings-list {
-            list-style: none; padding: 0;
-        }
-        .settings-list li {
-            display: flex; justify-content: space-between;
-            padding: 8px; border-bottom: 1px solid #ddd;
-        }
-        .delete-btn {
-            background-color: #ff4757; padding: 5px 10px; font-size: 12px;
-        }
-        .total-box {
-            background: #eccc68; padding: 15px; border-radius: 5px;
-            text-align: center; font-size: 20px; font-weight: bold; margin-top: 15px;
-        }
+        .settings-list { list-style: none; padding: 0; }
+        .settings-list li { display: flex; justify-content: space-between; padding: 8px; border-bottom: 1px solid #ddd; align-items: center; }
+        .delete-btn { background-color: #ff4757; padding: 4px 8px; font-size: 12px; border-radius: 3px; }
+        .total-box { background: #eccc68; padding: 15px; border-radius: 5px; text-align: center; font-size: 20px; font-weight: bold; margin-top: 15px; }
     </style>
 </head>
 <body>
@@ -107,7 +48,7 @@
         </div>
         <div class="form-group">
             <label>Nº do Pedido</label>
-            <input type="text" id="novo-pedido" placeholder="Ex: 1045">
+            <input type="text" id="novo-pedido">
         </div>
         <div class="form-group">
             <label>Plataforma</label>
@@ -115,11 +56,11 @@
         </div>
         <div class="form-group">
             <label>Valor da Entrega (R$)</label>
-            <input type="number" step="0.01" id="novo-valor" placeholder="Ex: 5.50">
+            <input type="number" step="0.01" id="novo-valor">
         </div>
         <div class="form-group">
             <label>Bairro</label>
-            <input type="text" id="novo-bairro" placeholder="Nome do Bairro">
+            <input type="text" id="novo-bairro">
         </div>
         <div class="form-group">
             <label>Situação</label>
@@ -129,7 +70,7 @@
             </select>
         </div>
         <div class="btn-group">
-            <button onclick="salvarLancamento()">Salvar Entrega</button>
+            <button onclick="salvarLancamento()">Salvar no Firebase</button>
             <button onclick="nav('screen-home')" class="btn-secondary">Voltar</button>
         </div>
     </div>
@@ -141,199 +82,163 @@
             <select id="filtro-entregador"></select>
         </div>
         <div class="form-group">
-            <label>Data Inicial</label>
+            <label>De:</label>
             <input type="date" id="filtro-data-inicio">
         </div>
         <div class="form-group">
-            <label>Data Final</label>
+            <label>Até:</label>
             <input type="date" id="filtro-data-fim">
         </div>
-        <button onclick="filtrarSaldo()" style="width: 100%; margin-bottom: 15px;">Buscar Histórico</button>
-        
-        <div id="resultado-saldo" style="overflow-x: auto;"></div>
+        <button onclick="filtrarSaldo()" style="width: 100%;">Buscar Histórico</button>
+        <div id="resultado-saldo"></div>
         <div id="total-saldo" class="total-box" style="display: none;"></div>
-
-        <div class="btn-group">
-            <button onclick="nav('screen-home')" class="btn-secondary">Voltar</button>
-        </div>
+        <div class="btn-group"><button onclick="nav('screen-home')" class="btn-secondary">Voltar</button></div>
     </div>
 
     <div id="screen-config" class="screen">
         <h2>Configurações</h2>
-        
         <h3>Entregadores</h3>
-        <div style="display: flex; gap: 10px;">
-            <input type="text" id="add-entregador-nome" placeholder="Nome do Entregador" style="flex: 1;">
-            <button onclick="adicionarItem('entregadores', 'add-entregador-nome')">Adicionar</button>
+        <div style="display: flex; gap: 5px;">
+            <input type="text" id="add-entregador-nome" style="flex: 1;">
+            <button onclick="adicionarConfig('entregadores', 'add-entregador-nome')">Add</button>
         </div>
         <ul id="lista-entregadores" class="settings-list"></ul>
 
         <h3>Plataformas</h3>
-        <div style="display: flex; gap: 10px;">
-            <input type="text" id="add-plataforma-nome" placeholder="Nova Plataforma" style="flex: 1;">
-            <button onclick="adicionarItem('plataformas', 'add-plataforma-nome')">Adicionar</button>
+        <div style="display: flex; gap: 5px;">
+            <input type="text" id="add-plataforma-nome" style="flex: 1;">
+            <button onclick="adicionarConfig('plataformas', 'add-plataforma-nome')">Add</button>
         </div>
         <ul id="lista-plataformas" class="settings-list"></ul>
 
-        <div class="btn-group">
-            <button onclick="nav('screen-home')" class="btn-secondary">Voltar</button>
-        </div>
+        <div class="btn-group"><button onclick="nav('screen-home')" class="btn-secondary">Voltar</button></div>
     </div>
-
 </div>
 
-<script>
-    // Inicialização de dados padrão caso seja o primeiro acesso
-    const defaultPlataformas = ["WhatsApp", "Salão", "MenuDino", "iFood", "99Food", "Diária"];
-    
-    if (!localStorage.getItem('plataformas')) {
-        localStorage.setItem('plataformas', JSON.stringify(defaultPlataformas));
-    }
-    if (!localStorage.getItem('entregadores')) {
-        localStorage.setItem('entregadores', JSON.stringify([]));
-    }
-    if (!localStorage.getItem('entregas')) {
-        localStorage.setItem('entregas', JSON.stringify([]));
-    }
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, query, where, deleteDoc, doc, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // Função de navegação entre telas
-    function nav(screenId) {
+    const firebaseConfig = {
+        apiKey: "AIzaSyAGpIEUg9wEHKqpHKsFpMzHSvYu0hMKJQ0",
+        authDomain: "controle-entregas-31cf4.firebaseapp.com",
+        projectId: "controle-entregas-31cf4",
+        storageBucket: "controle-entregas-31cf4.firebasestorage.app",
+        messagingSenderId: "925098296215",
+        appId: "1:925098296215:web:e6f590008f3bf345b07ad2"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Navegação
+    window.nav = (screenId) => {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         document.getElementById(screenId).classList.add('active');
         if (screenId === 'screen-novo' || screenId === 'screen-saldo') carregarSelects();
         if (screenId === 'screen-config') carregarListasConfig();
-    }
+    };
 
-    // Carregar dropdowns
-    function carregarSelects() {
-        const entregadores = JSON.parse(localStorage.getItem('entregadores'));
-        const plataformas = JSON.parse(localStorage.getItem('plataformas'));
-        
-        const selNovoEnt = document.getElementById('novo-entregador');
-        const selFiltroEnt = document.getElementById('filtro-entregador');
-        const selNovoPlat = document.getElementById('novo-plataforma');
-
-        selNovoEnt.innerHTML = selFiltroEnt.innerHTML = entregadores.map(e => `<option value="${e}">${e}</option>`).join('');
-        selNovoPlat.innerHTML = plataformas.map(p => `<option value="${p}">${p}</option>`).join('');
-    }
-
-    // Salvar nova entrega
-    function salvarLancamento() {
-        const entregador = document.getElementById('novo-entregador').value;
-        const pedido = document.getElementById('novo-pedido').value;
-        const plataforma = document.getElementById('novo-plataforma').value;
-        const valor = parseFloat(document.getElementById('novo-valor').value);
-        const bairro = document.getElementById('novo-bairro').value;
-        const situacao = document.getElementById('novo-situacao').value;
-        
-        if (!entregador || !pedido || isNaN(valor) || !bairro) {
-            alert("Por favor, preencha todos os campos corretamente.");
-            return;
-        }
-
+    // Salvar Entrega
+    window.salvarLancamento = async () => {
         const entrega = {
-            id: Date.now(),
+            entregador: document.getElementById('novo-entregador').value,
+            pedido: document.getElementById('novo-pedido').value,
+            plataforma: document.getElementById('novo-plataforma').value,
+            valor: parseFloat(document.getElementById('novo-valor').value),
+            bairro: document.getElementById('novo-bairro').value,
+            situacao: document.getElementById('novo-situacao').value,
             data: new Date().toISOString().split('T')[0],
-            entregador, pedido, plataforma, valor, bairro, situacao
+            timestamp: new Date()
         };
 
-        const entregas = JSON.parse(localStorage.getItem('entregas'));
-        entregas.push(entrega);
-        localStorage.setItem('entregas', JSON.stringify(entregas));
+        if(!entrega.pedido || isNaN(entrega.valor)) return alert("Preencha os campos!");
 
-        alert("Entrega salva com sucesso!");
-        document.getElementById('novo-pedido').value = '';
-        document.getElementById('novo-valor').value = '';
-        document.getElementById('novo-bairro').value = '';
-        nav('screen-home');
-    }
+        await addDoc(collection(db, "entregas"), entrega);
+        alert("Salvo com sucesso!");
+        window.nav('screen-home');
+    };
 
-    // Consultar histórico e saldo
-    function filtrarSaldo() {
-        const entregador = document.getElementById('filtro-entregador').value;
-        const dataInicio = document.getElementById('filtro-data-inicio').value;
-        const dataFim = document.getElementById('filtro-data-fim').value;
+    // Filtrar Saldo
+    window.filtrarSaldo = async () => {
+        const ent = document.getElementById('filtro-entregador').value;
+        const inicio = document.getElementById('filtro-data-inicio').value;
+        const fim = document.getElementById('filtro-data-fim').value;
 
-        if (!dataInicio || !dataFim) {
-            alert("Por favor, selecione o período.");
-            return;
-        }
+        const q = query(collection(db, "entregas"), 
+                  where("entregador", "==", ent),
+                  where("data", ">=", inicio),
+                  where("data", "<=", fim),
+                  orderBy("data", "desc"));
 
-        const entregas = JSON.parse(localStorage.getItem('entregas'));
-        const filtradas = entregas.filter(e => {
-            return e.entregador === entregador && 
-                   e.data >= dataInicio && 
-                   e.data <= dataFim && 
-                   e.situacao === 'Finalizado'; // Conta apenas os finalizados para o saldo
-        });
-
-        let html = `<table><tr><th>Data</th><th>Pedido</th><th>Plataforma</th><th>Bairro</th><th>Valor</th></tr>`;
+        const snap = await getDocs(q);
+        let html = `<table><tr><th>Data</th><th>Pedido</th><th>Valor</th><th>Status</th></tr>`;
         let total = 0;
 
-        filtradas.forEach(e => {
-            // Formatar a data para o padrão brasileiro DD/MM/AAAA
-            const dataFormatada = e.data.split('-').reverse().join('/');
-            html += `<tr>
-                <td>${dataFormatada}</td>
-                <td>${e.pedido}</td>
-                <td>${e.plataforma}</td>
-                <td>${e.bairro}</td>
-                <td>R$ ${e.valor.toFixed(2)}</td>
-            </tr>`;
-            total += e.valor;
+        snap.forEach(doc => {
+            const e = doc.data();
+            html += `<tr><td>${e.data}</td><td>${e.pedido}</td><td>R$ ${e.valor.toFixed(2)}</td><td>${e.situacao}</td></tr>`;
+            if(e.situacao === 'Finalizado') total += e.valor;
         });
-        html += `</table>`;
 
-        document.getElementById('resultado-saldo').innerHTML = html;
-        const divTotal = document.getElementById('total-saldo');
-        divTotal.style.display = 'block';
-        divTotal.innerHTML = `Saldo Total a Pagar: R$ ${total.toFixed(2)}`;
-    }
-
-    // Funções de Configuração (Adicionar/Remover)
-    function carregarListasConfig() {
-        atualizarLista('entregadores', 'lista-entregadores');
-        atualizarLista('plataformas', 'lista-plataformas');
-    }
-
-    function atualizarLista(chave, idElemento) {
-        const itens = JSON.parse(localStorage.getItem(chave));
-        const lista = document.getElementById(idElemento);
-        lista.innerHTML = itens.map((item, index) => 
-            `<li>${item} <button class="delete-btn" onclick="removerItem('${chave}', ${index})">X</button></li>`
-        ).join('');
-    }
-
-    function adicionarItem(chave, idInput) {
-        const input = document.getElementById(idInput);
-        const valor = input.value.trim();
-        if (valor) {
-            const itens = JSON.parse(localStorage.getItem(chave));
-            itens.push(valor);
-            localStorage.setItem(chave, JSON.stringify(itens));
-            input.value = '';
-            atualizarLista(chave, chave === 'entregadores' ? 'lista-entregadores' : 'lista-plataformas');
-        }
-    }
-
-    function removerItem(chave, index) {
-        if(confirm("Tem certeza que deseja remover?")) {
-            const itens = JSON.parse(localStorage.getItem(chave));
-            itens.splice(index, 1);
-            localStorage.setItem(chave, JSON.stringify(itens));
-            atualizarLista(chave, chave === 'entregadores' ? 'lista-entregadores' : 'lista-plataformas');
-        }
-    }
-
-    // Inicializa a tela com as listas carregadas
-    window.onload = () => {
-        carregarSelects();
-        // Definir a data de hoje nos filtros de saldo por padrão
-        const hoje = new Date().toISOString().split('T')[0];
-        document.getElementById('filtro-data-inicio').value = hoje;
-        document.getElementById('filtro-data-fim').value = hoje;
+        document.getElementById('resultado-saldo').innerHTML = html + `</table>`;
+        const box = document.getElementById('total-saldo');
+        box.style.display = 'block';
+        box.innerText = `Total Finalizado: R$ ${total.toFixed(2)}`;
     };
-</script>
 
+    // Configurações
+    window.adicionarConfig = async (colecao, inputId) => {
+        const nome = document.getElementById(inputId).value;
+        if(nome) {
+            await addDoc(collection(db, colecao), { nome });
+            document.getElementById(inputId).value = '';
+            carregarListasConfig();
+        }
+    };
+
+    async function carregarListasConfig() {
+        const ents = await getDocs(collection(db, "entregadores"));
+        const plats = await getDocs(collection(db, "plataformas"));
+        
+        renderLista(ents, 'lista-entregadores', 'entregadores');
+        renderLista(plats, 'lista-plataformas', 'plataformas');
+    }
+
+    function renderLista(snap, elementId, col) {
+        const el = document.getElementById(elementId);
+        el.innerHTML = '';
+        snap.forEach(d => {
+            const item = d.data();
+            el.innerHTML += `<li>${item.nome} <button class="delete-btn" onclick="removerConfig('${col}', '${d.id}')">X</button></li>`;
+        });
+    }
+
+    window.removerConfig = async (col, id) => {
+        if(confirm("Excluir?")) {
+            await deleteDoc(doc(db, col, id));
+            carregarListasConfig();
+        }
+    };
+
+    async function carregarSelects() {
+        const ents = await getDocs(collection(db, "entregadores"));
+        const plats = await getDocs(collection(db, "plataformas"));
+        
+        const htmlEnt = [];
+        ents.forEach(d => htmlEnt.push(`<option value="${d.data().nome}">${d.data().nome}</option>`));
+        
+        document.getElementById('novo-entregador').innerHTML = document.getElementById('filtro-entregador').innerHTML = htmlEnt.join('');
+        
+        const htmlPlat = [];
+        plats.forEach(d => htmlPlat.push(`<option value="${d.data().nome}">${d.data().nome}</option>`));
+        document.getElementById('novo-plataforma').innerHTML = htmlPlat.join('');
+    }
+
+    // Inicialização
+    const hoje = new Date().toISOString().split('T')[0];
+    document.getElementById('filtro-data-inicio').value = hoje;
+    document.getElementById('filtro-data-fim').value = hoje;
+</script>
 </body>
 </html>
